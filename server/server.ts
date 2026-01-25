@@ -1,6 +1,8 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import 'dotenv/config';
+console.log("HuggingFace Token Present:", !!process.env.HUGGINGFACE_API_TOKEN); // Debug log
+
 import connectDB from './configs/db.js';
 import session from 'express-session';
 import MongoStore from 'connect-mongo';
@@ -46,8 +48,8 @@ app.get('/', (req: Request, res: Response) => {
 });
 
 app.use('/api/auth', Authrouter);
-app.use('/api/thumbnail',ThumbnailRouter);
-app.use('/api/user',UserRouter);
+app.use('/api/thumbnail', ThumbnailRouter);
+app.use('/api/user', UserRouter);
 
 const port = process.env.PORT || 3000;
 

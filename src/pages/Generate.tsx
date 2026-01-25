@@ -26,7 +26,7 @@ const Generate = () => {
   const [thumbnail, setThumbnail] = useState<IThumbnail | null>(null);
 
   const [aspectRatio, setAspectRatio] = useState<AspectRatio>("16:9");
-  const [colorSchemeId, setColorSchemeId] = useState(colorSchemes[0].id);
+  const [colorSchemeId, setColorSchemeId] = useState<string>(colorSchemes[0].id);
   const [style, setStyle] = useState<ThumbnailStyle>("Bold & Graphic");
   const [styleDropdownOpen, setStyleDropdownOpen] = useState(false);
 
@@ -156,7 +156,11 @@ const Generate = () => {
             </div>
 
             {/* RIGHT */}
-            <PreviewPanel thumbnail={thumbnail} aspectRatio={aspectRatio} />
+            <PreviewPanel
+              thumbnail={thumbnail}
+              aspectRatio={aspectRatio}
+              isLoading={thumbnail?.isGenerating}
+            />
           </div>
         </main>
       </div>

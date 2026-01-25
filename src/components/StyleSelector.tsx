@@ -18,7 +18,7 @@ const StyleSelector = ({
   value: ThumbnailStyle;
   onChange: (style: ThumbnailStyle) => void;
   isOpen: boolean;
-  setIsOpen: () => void;
+  setIsOpen: (isOpen: boolean) => void;
 }) => {
   const styleDescriptions: Record<ThumbnailStyle, string> = {
     "Bold & Graphic": "High contrast, bold typography, striking visuals",
@@ -39,7 +39,7 @@ const StyleSelector = ({
     <div className="relative space-y-3 dark">
       <label className="block text-sm font-medium">Thumbnail Style</label>
       <button
-        type="buton"
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="flex w-full items-center justify-between rounded-md border px-4
         py-3 text-left transition bg-white/8 border-white/10 text-zinc-200 hover:bg-white/12"
